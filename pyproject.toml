@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tarot-reading-engine"
+version = "0.2.0"
+description = "A small, persona-agnostic tarot reading engine for AI companion / character projects."
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.10"
+authors = [
+    { name = "Coelum711" },
+]
+keywords = ["tarot", "ai-companion", "character-ai"]
+classifiers = [
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Operating System :: OS Independent",
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/Coelum711/tarot-reading-engine"
+
+[tool.setuptools]
+py-modules = ["tarot_engine", "example_reading"]
+
+[tool.setuptools.package-data]
+"*" = ["tarot_cards.json", "tarot_decks.json", "tarot_spreads.json"]

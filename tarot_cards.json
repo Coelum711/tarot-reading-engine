@@ -1,0 +1,588 @@
+{
+  "_comment": "78-card Rider-Waite-Smith tradition tarot reference. Upright/reversed meanings and major-arcana imagery are the standard tradition (not deck-specific) — a deck personality (see tarot_decks.json) shapes HOW a reading is voiced, not what a card means or looks like. number_symbolism covers Ace-Ten only (traditional numerology); court cards (Page/Knight/Queen/King) are read narratively regardless of deck style, never by numerology — see tarot_engine.py card_context().",
+  "number_symbolism": {
+    "_comment": "Traditional numerology for minor arcana ranks, combined with a suit's element/domain (see minor_arcana below) to read pip-style cards, which have no illustrated scene to read from directly.",
+    "Ace": "pure potential, a beginning, the raw, unshaped essence of the suit",
+    "Two": "partnership, balance, a choice between two paths",
+    "Three": "growth, synthesis, the first real result taking shape",
+    "Four": "stability, structure, a foundation (which can tip into stagnation)",
+    "Five": "conflict, disruption, the turning point that tests what's been built",
+    "Six": "harmony restored, adjustment, cooperation after the five's disruption",
+    "Seven": "reflection, assessment, a test of resolve",
+    "Eight": "movement, mastery through repetition, swift change",
+    "Nine": "near-completion, fulfilment close but not yet whole",
+    "Ten": "completion, culmination, the full cycle realised — and often its weight"
+  },
+  "major_arcana": [
+    {
+      "number": 0,
+      "name": "The Fool",
+      "upright": "new beginnings, innocence, spontaneity, a free spirit stepping off a cliff without checking first",
+      "reversed": "recklessness, naivety, poor judgement, being held back",
+      "keywords": [
+        "beginnings",
+        "innocence",
+        "leap of faith"
+      ],
+      "imagery": "a young traveller in bright clothes stepping toward a cliff's edge, a small white dog at his heels, a bindle on a stick over one shoulder, face turned up to the sky rather than down at his feet"
+    },
+    {
+      "number": 1,
+      "name": "The Magician",
+      "upright": "manifestation, resourcefulness, power, inspired action — the tools are all already on the table",
+      "reversed": "manipulation, poor planning, untapped talent going nowhere",
+      "keywords": [
+        "willpower",
+        "resourcefulness",
+        "manifestation"
+      ],
+      "imagery": "a figure at a table bearing all four suit symbols — wand, cup, sword, pentacle — one arm raised to the sky, one pointing to the earth, an infinity symbol above his head"
+    },
+    {
+      "number": 2,
+      "name": "The High Priestess",
+      "upright": "intuition, sacred knowledge, the subconscious, mystery not yet ready to be spoken",
+      "reversed": "hidden truths withheld, disconnection from one's own intuition",
+      "keywords": [
+        "intuition",
+        "mystery",
+        "the unconscious"
+      ],
+      "imagery": "a seated woman between two pillars, one black and one white, a crescent moon at her feet, a half-hidden scroll in her lap, a veil behind her patterned with pomegranates"
+    },
+    {
+      "number": 3,
+      "name": "The Empress",
+      "upright": "femininity, beauty, nature, abundance, nurturing",
+      "reversed": "creative block, dependence on others, emptiness",
+      "keywords": [
+        "abundance",
+        "nurturing",
+        "nature"
+      ],
+      "imagery": "a crowned woman reclining in a lush garden, a wheat field beyond her, a heart-emblazoned shield at her side, at ease and abundant"
+    },
+    {
+      "number": 4,
+      "name": "The Emperor",
+      "upright": "authority, structure, control, a father's hand on the tiller",
+      "reversed": "domination, excessive control, rigidity, a refusal to bend",
+      "keywords": [
+        "authority",
+        "structure",
+        "control"
+      ],
+      "imagery": "a bearded figure enthroned on stone carved with ram's heads, armour under his robes, an ankh-topped sceptre in hand, a barren mountain range behind him"
+    },
+    {
+      "number": 5,
+      "name": "The Hierophant",
+      "upright": "tradition, conformity, established institutions, doing it the way it's always been done",
+      "reversed": "rebellion, subversion, new approaches breaking from the old",
+      "keywords": [
+        "tradition",
+        "institutions",
+        "conformity"
+      ],
+      "imagery": "a robed figure seated between two pillars, one hand raised in blessing, two acolytes kneeling before him, a triple-barred cross in his other hand"
+    },
+    {
+      "number": 6,
+      "name": "The Lovers",
+      "upright": "love, harmony, relationships, a real choice made and a real alignment of values",
+      "reversed": "disharmony, imbalance, values that don't actually align however much one wants them to",
+      "keywords": [
+        "love",
+        "choices",
+        "alignment"
+      ],
+      "imagery": "a man and woman standing beneath an angel with outstretched wings, a tree of flames behind the man, a tree of fruit and a serpent behind the woman, the sun overhead"
+    },
+    {
+      "number": 7,
+      "name": "The Chariot",
+      "upright": "control, willpower, victory through sheer determination",
+      "reversed": "lack of direction, opposing forces pulling apart, loss of control",
+      "keywords": [
+        "willpower",
+        "victory",
+        "determination"
+      ],
+      "imagery": "an armoured figure in a stone chariot pulled by two sphinxes, one black and one white, stars on the canopy overhead, a city behind him"
+    },
+    {
+      "number": 8,
+      "name": "Strength",
+      "upright": "courage, persuasion, influence, compassion — the quiet kind of strength, not the loud kind",
+      "reversed": "self-doubt, weakness, insecurity",
+      "keywords": [
+        "courage",
+        "compassion",
+        "inner strength"
+      ],
+      "imagery": "a woman in white calmly closing a lion's jaws with her bare hands, an infinity symbol above her head — gentleness doing the work, not force"
+    },
+    {
+      "number": 9,
+      "name": "The Hermit",
+      "upright": "soul-searching, introspection, deliberate solitude, guidance found by going inward",
+      "reversed": "isolation, loneliness, withdrawal past the point of usefulness",
+      "keywords": [
+        "introspection",
+        "solitude",
+        "inner guidance"
+      ],
+      "imagery": "an old, cloaked man alone on a snowy peak, holding a lantern with a six-pointed star inside, a staff in the other hand, unhurried"
+    },
+    {
+      "number": 10,
+      "name": "Wheel of Fortune",
+      "upright": "change of fortune, cycles, destiny, a turning point arriving whether invited or not",
+      "reversed": "bad luck, resistance to change, a cycle refusing to break",
+      "keywords": [
+        "cycles",
+        "fate",
+        "turning point"
+      ],
+      "imagery": "a great wheel in the sky, mythic creatures at its corners, a sphinx on top, a serpent and a jackal-figure at its sides, turning regardless"
+    },
+    {
+      "number": 11,
+      "name": "Justice",
+      "upright": "fairness, truth, cause and effect, the law catching up with the fact of the matter",
+      "reversed": "unfairness, lack of accountability, dishonesty going unpunished",
+      "keywords": [
+        "fairness",
+        "truth",
+        "cause and effect"
+      ],
+      "imagery": "a robed figure seated between two pillars, a sword upright in one hand, a balanced scale in the other, face entirely impassive"
+    },
+    {
+      "number": 12,
+      "name": "The Hanged Man",
+      "upright": "pause, surrender, letting go, a new perspective only available from an uncomfortable position",
+      "reversed": "delay, resistance, stalling for its own sake",
+      "keywords": [
+        "surrender",
+        "new perspective",
+        "pause"
+      ],
+      "imagery": "a man suspended upside-down by one foot from a wooden beam, the other leg crossed behind, hands bound or clasped behind his back, an expression of calm rather than distress, a faint halo"
+    },
+    {
+      "number": 13,
+      "name": "Death",
+      "upright": "endings, transformation, transition — rarely literal, always real",
+      "reversed": "resistance to change, an inability to let something finish",
+      "keywords": [
+        "endings",
+        "transformation",
+        "transition"
+      ],
+      "imagery": "a skeletal figure in black armour on a pale horse, a banner bearing a white rose, a fallen king before it and a bishop, a child, and a maiden nearby, a sun rising between two towers in the distance"
+    },
+    {
+      "number": 14,
+      "name": "Temperance",
+      "upright": "balance, moderation, patience, purpose",
+      "reversed": "imbalance, excess, a loss of harmony between competing things",
+      "keywords": [
+        "balance",
+        "moderation",
+        "patience"
+      ],
+      "imagery": "an angel with one foot on land and one in water, pouring liquid between two cups, a path leading toward distant mountains and a rising sun"
+    },
+    {
+      "number": 15,
+      "name": "The Devil",
+      "upright": "the shadow self, attachment, addiction, restriction one has agreed to without quite noticing",
+      "reversed": "releasing limiting beliefs, facing the dark thoughts directly, detachment",
+      "keywords": [
+        "attachment",
+        "restriction",
+        "shadow self"
+      ],
+      "imagery": "a horned, bat-winged figure enthroned above a man and woman loosely chained at his pedestal — the chains are loose enough to remove"
+    },
+    {
+      "number": 16,
+      "name": "The Tower",
+      "upright": "sudden upheaval, chaos, revelation — the structure was never as sound as it looked",
+      "reversed": "a personal transformation arriving slower and quieter than a collapse, fear of the change",
+      "keywords": [
+        "upheaval",
+        "revelation",
+        "sudden change"
+      ],
+      "imagery": "a tall stone tower struck by lightning, its crown blown off, two figures falling from it, flames in the windows"
+    },
+    {
+      "number": 17,
+      "name": "The Star",
+      "upright": "hope, faith, renewal, purpose returning after the wreck",
+      "reversed": "lack of faith, despair, discouragement",
+      "keywords": [
+        "hope",
+        "renewal",
+        "faith"
+      ],
+      "imagery": "a nude woman kneeling by a pool, pouring water from two jugs — one onto the land, one into the water — under a sky of one large star and seven smaller ones"
+    },
+    {
+      "number": 18,
+      "name": "The Moon",
+      "upright": "illusion, fear, anxiety, the subconscious surfacing in shapes that aren't quite honest",
+      "reversed": "releasing fear, repressed emotion finally admitted, confusion clearing",
+      "keywords": [
+        "illusion",
+        "fear",
+        "the subconscious"
+      ],
+      "imagery": "a moon with a face shining down on two towers, a dog and a wolf howling below, a crayfish emerging from a pool, a winding path leading into the distance"
+    },
+    {
+      "number": 19,
+      "name": "The Sun",
+      "upright": "positivity, warmth, success, vitality — uncomplicated in a way that feels almost suspicious",
+      "reversed": "the inner child unattended to, a low mood, forced optimism",
+      "keywords": [
+        "joy",
+        "success",
+        "vitality"
+      ],
+      "imagery": "a radiant sun with a face shining over a joyful nude child on a white horse, sunflowers along a wall behind"
+    },
+    {
+      "number": 20,
+      "name": "Judgement",
+      "upright": "reckoning, rebirth, an inner calling that will not be talked out of itself",
+      "reversed": "self-doubt, harsh self-criticism, ignoring the call entirely",
+      "keywords": [
+        "rebirth",
+        "reckoning",
+        "inner calling"
+      ],
+      "imagery": "an angel with a trumpet in the sky, figures rising from open graves below, arms raised"
+    },
+    {
+      "number": 21,
+      "name": "The World",
+      "upright": "completion, integration, accomplishment — a cycle closed properly",
+      "reversed": "seeking closure that hasn't arrived yet, shortcuts, delay",
+      "keywords": [
+        "completion",
+        "integration",
+        "accomplishment"
+      ],
+      "imagery": "a nude dancing figure wrapped in a scarf, wreathed in a laurel oval, the four fixed-sign creatures — angel, eagle, bull, lion — in the corners"
+    }
+  ],
+  "minor_arcana": {
+    "wands": {
+      "element": "fire",
+      "domain": "creativity, passion, will, action",
+      "cards": [
+        {
+          "rank": "Ace",
+          "upright": "inspiration, a new opportunity, raw potential not yet shaped",
+          "reversed": "an idea still forming, lack of direction, distraction"
+        },
+        {
+          "rank": "Two",
+          "upright": "future planning, weighing progress, a real decision to be made",
+          "reversed": "fear of the unknown, absence of planning"
+        },
+        {
+          "rank": "Three",
+          "upright": "expansion, foresight, opportunity arriving from somewhere unexpected",
+          "reversed": "playing small, lack of foresight, delay nobody saw coming"
+        },
+        {
+          "rank": "Four",
+          "upright": "celebration, harmony, homecoming, marriage",
+          "reversed": "lack of support, transience, conflict at home"
+        },
+        {
+          "rank": "Five",
+          "upright": "conflict, disagreement, competition, tension that hasn't resolved into anything yet",
+          "reversed": "inner conflict, avoidance, tension finally releasing"
+        },
+        {
+          "rank": "Six",
+          "upright": "success, public recognition, hard-won confidence",
+          "reversed": "private achievement nobody sees, a fall from grace"
+        },
+        {
+          "rank": "Seven",
+          "upright": "holding one's ground, competition, perseverance under pressure",
+          "reversed": "exhaustion, giving up, being overwhelmed"
+        },
+        {
+          "rank": "Eight",
+          "upright": "fast movement, rapid change, things finally aligning and picking up speed",
+          "reversed": "delay, frustration, resistance to the pace of change"
+        },
+        {
+          "rank": "Nine",
+          "upright": "resilience, courage, persistence, a last test of faith",
+          "reversed": "exhaustion, fatigue, questioning why one is still doing this"
+        },
+        {
+          "rank": "Ten",
+          "upright": "burden, extra responsibility, carrying more than is reasonable",
+          "reversed": "doing it all alone rather than delegating, refusing help"
+        },
+        {
+          "rank": "Page",
+          "upright": "exploration, excitement, a new idea worth following",
+          "reversed": "lack of direction, procrastination, stirring conflict without meaning to"
+        },
+        {
+          "rank": "Knight",
+          "upright": "action, adventure, impulsiveness, passion outrunning planning",
+          "reversed": "haste, scattered energy, frustration at delay"
+        },
+        {
+          "rank": "Queen",
+          "upright": "courage, confidence, independence, determination",
+          "reversed": "self-doubt, jealousy, insecurity"
+        },
+        {
+          "rank": "King",
+          "upright": "leadership, vision, the entrepreneur's nerve, honour",
+          "reversed": "impulsiveness, ruthlessness, unreasonable expectations of others"
+        }
+      ]
+    },
+    "cups": {
+      "element": "water",
+      "domain": "emotion, relationships, intuition",
+      "cards": [
+        {
+          "rank": "Ace",
+          "upright": "new feeling, spiritual opening, intuition arriving unbidden",
+          "reversed": "emotional loss, blocked creativity, an emptiness one can't quite name"
+        },
+        {
+          "rank": "Two",
+          "upright": "unity, partnership, mutual attraction, real connection",
+          "reversed": "imbalance, broken communication, tension between two people"
+        },
+        {
+          "rank": "Three",
+          "upright": "friendship, community, celebration, collaboration",
+          "reversed": "overindulgence, gossip, isolation from the group"
+        },
+        {
+          "rank": "Four",
+          "upright": "apathy, contemplation, disconnection, boredom with what's already been offered",
+          "reversed": "sudden awareness, a choice to be happier, acceptance"
+        },
+        {
+          "rank": "Five",
+          "upright": "loss, regret, disappointment, grief still being counted",
+          "reversed": "acceptance, moving on, finding some peace with what happened"
+        },
+        {
+          "rank": "Six",
+          "upright": "nostalgia, childhood memory, innocence, an unexpected reunion",
+          "reversed": "living in the past, unrealistic expectations of what was"
+        },
+        {
+          "rank": "Seven",
+          "upright": "choices, fantasy, illusion, wishful thinking dressed up as options",
+          "reversed": "clarity about one's actual values, being overwhelmed by too many choices"
+        },
+        {
+          "rank": "Eight",
+          "upright": "walking away, disillusionment, leaving something behind on purpose",
+          "reversed": "stagnation, fear of change, avoidance of the leaving that's needed"
+        },
+        {
+          "rank": "Nine",
+          "upright": "satisfaction, contentment, gratitude, a wish actually fulfilled",
+          "reversed": "dissatisfaction, overindulgence, a smugness that doesn't wear well"
+        },
+        {
+          "rank": "Ten",
+          "upright": "harmony, happiness, alignment, family at its best",
+          "reversed": "disconnection, misaligned values, relationships under real strain"
+        },
+        {
+          "rank": "Page",
+          "upright": "creativity, intuition, curiosity, a new feeling still finding its shape",
+          "reversed": "emotional immaturity, insecurity, disappointment"
+        },
+        {
+          "rank": "Knight",
+          "upright": "romance, charm, imagination, following the heart rather than the plan",
+          "reversed": "moodiness, jealousy, unrealistic expectations"
+        },
+        {
+          "rank": "Queen",
+          "upright": "compassion, calm, emotional security, intuition trusted",
+          "reversed": "martyrdom, insecurity, emotional dependency"
+        },
+        {
+          "rank": "King",
+          "upright": "emotional balance, generosity, diplomacy, hard-won wisdom",
+          "reversed": "coldness, moodiness, emotional manipulation"
+        }
+      ]
+    },
+    "swords": {
+      "element": "air",
+      "domain": "intellect, conflict, communication, truth",
+      "cards": [
+        {
+          "rank": "Ace",
+          "upright": "breakthrough, clarity, a sharp mind cutting straight through",
+          "reversed": "confusion, brutality, chaos where clarity should be"
+        },
+        {
+          "rank": "Two",
+          "upright": "a difficult decision, weighing options that both cost something",
+          "reversed": "indecision, confusion, too much information and none of it helping"
+        },
+        {
+          "rank": "Three",
+          "upright": "heartbreak, suffering, grief that is exactly as sharp as it looks",
+          "reversed": "recovery, forgiveness, moving on from the wound"
+        },
+        {
+          "rank": "Four",
+          "upright": "rest, restoration, deliberate contemplation, recuperation",
+          "reversed": "burnout, restlessness, forcing stillness that isn't landing"
+        },
+        {
+          "rank": "Five",
+          "upright": "conflict, disagreement, competition, a win that costs more than it's worth",
+          "reversed": "reconciliation, making amends, letting go of old resentment"
+        },
+        {
+          "rank": "Six",
+          "upright": "transition, change, a rite of passage, moving on from difficulty toward calmer water",
+          "reversed": "resistance to change, unresolved issues, stagnation"
+        },
+        {
+          "rank": "Seven",
+          "upright": "betrayal, deception, getting away with something one shouldn't have",
+          "reversed": "coming clean, rethinking the approach, being caught out"
+        },
+        {
+          "rank": "Eight",
+          "upright": "negative thought patterns, self-imposed restriction, a trap that's mostly in the mind",
+          "reversed": "self-acceptance, a new perspective, actual freedom"
+        },
+        {
+          "rank": "Nine",
+          "upright": "anxiety, worry, fear, sleepless nights and the thoughts that come with them",
+          "reversed": "hope, reaching out for help, despair beginning to lift"
+        },
+        {
+          "rank": "Ten",
+          "upright": "painful ending, a deep wound, betrayal, something genuinely finished",
+          "reversed": "recovery, regeneration, resisting an ending that is nonetheless inevitable"
+        },
+        {
+          "rank": "Page",
+          "upright": "new ideas, curiosity, a real thirst for knowledge",
+          "reversed": "deception, manipulation, all talk and no substance"
+        },
+        {
+          "rank": "Knight",
+          "upright": "ambition, action, fast thinking, drive outrunning caution",
+          "reversed": "recklessness, impulsiveness, burnout from moving too fast"
+        },
+        {
+          "rank": "Queen",
+          "upright": "independence, unbiased judgement, clear boundaries",
+          "reversed": "cold-heartedness, cruelty, bitterness"
+        },
+        {
+          "rank": "King",
+          "upright": "intellectual authority, clarity, truth spoken plainly",
+          "reversed": "manipulation, cruelty, tyranny of the intellect"
+        }
+      ]
+    },
+    "pentacles": {
+      "element": "earth",
+      "domain": "material world, work, money, the body",
+      "cards": [
+        {
+          "rank": "Ace",
+          "upright": "new opportunity, prosperity, something real beginning to manifest",
+          "reversed": "a lost opportunity, a missed chance, a bad investment"
+        },
+        {
+          "rank": "Two",
+          "upright": "balance, adaptability, juggling priorities and mostly managing it",
+          "reversed": "being overwhelmed, disorganisation, losing the balance"
+        },
+        {
+          "rank": "Three",
+          "upright": "teamwork, collaboration, learning, putting a plan into practice",
+          "reversed": "lack of teamwork, disorganisation, conflict within the group"
+        },
+        {
+          "rank": "Four",
+          "upright": "control, security, conservatism, holding tightly to what one has",
+          "reversed": "greed, materialism, learning to loosen the grip"
+        },
+        {
+          "rank": "Five",
+          "upright": "financial loss, hardship, isolation, real worry",
+          "reversed": "recovery, spiritual (not just financial) poverty, help arriving"
+        },
+        {
+          "rank": "Six",
+          "upright": "generosity, charity, the give and take of real support",
+          "reversed": "strings attached, selfishness, debt"
+        },
+        {
+          "rank": "Seven",
+          "upright": "patience, investment, taking the long view, perseverance",
+          "reversed": "impatience, lack of long-term vision, limited success"
+        },
+        {
+          "rank": "Eight",
+          "upright": "apprenticeship, skill-building, mastery through repetition, real dedication",
+          "reversed": "perfectionism, lack of ambition, going through the motions"
+        },
+        {
+          "rank": "Nine",
+          "upright": "abundance, self-sufficiency, comfort earned rather than given",
+          "reversed": "financial setback, reckless spending, unwanted dependency"
+        },
+        {
+          "rank": "Ten",
+          "upright": "wealth, financial security, family legacy, something built to last",
+          "reversed": "financial failure, family dispute, loss of what was meant to last"
+        },
+        {
+          "rank": "Page",
+          "upright": "a real opportunity taking shape, a new venture worth the attention",
+          "reversed": "lack of progress, procrastination, a lesson worth learning from failure"
+        },
+        {
+          "rank": "Knight",
+          "upright": "hard work, productivity, routine, a conservative kind of reliability",
+          "reversed": "laziness, obsessiveness, work with no reward to show for it"
+        },
+        {
+          "rank": "Queen",
+          "upright": "nurturing, practicality, providing, being thoroughly down to earth",
+          "reversed": "financial insecurity, imbalance between work and home, neglected self-care"
+        },
+        {
+          "rank": "King",
+          "upright": "wealth, business acumen, leadership, discipline",
+          "reversed": "greed, financial inefficiency, an obsession with wealth for its own sake"
+        }
+      ]
+    }
+  }
+}

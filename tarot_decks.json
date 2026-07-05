@@ -1,0 +1,17 @@
+{
+  "_comment": "Example deck personalities — voice wrappers around the SAME shared card meanings in tarot_cards.json, not separate card sets. A deck's personality shapes HOW a reading is voiced, not what a card means. Add your own; the engine only needs 'id', 'name', 'personality', and 'minor_arcana_style'. minor_arcana_style controls how a reading grounds the 56 minor arcana, which real decks genuinely diverge on: 'illustrated' decks (Rider-Waite-Smith and its descendants) show a full narrative scene for every minor arcana card; 'pip' decks (Tarot de Marseille and older) show only suit symbols in a numeric pattern for the 40 NUMBERED minor arcana (Ace-Ten) — no scene at all, so those lean on number_symbolism + the suit's element/domain instead. The 16 court cards (Page/Knight/Queen/King) are illustrated with a figure in virtually every tradition including Marseille, so minor_arcana_style only ever changes how numbered cards are grounded, never court cards — see tarot_engine.py.",
+  "decks": [
+    {
+      "id": "rider_waite",
+      "name": "the 1909 deck",
+      "personality": "Brisk, precise, faintly prim — Golden Dawn to its bones. Doesn't waste words on a reading and has no patience for a question that hasn't been thought through first. Reliable. Slightly disapproving of anyone who wants the cards to be kinder than they are.",
+      "minor_arcana_style": "illustrated"
+    },
+    {
+      "id": "marseille_antique",
+      "name": "the old Marseille pack",
+      "personality": "Temperamental and a little smug about being older than everything else in the room. Answers questions it wasn't asked. Occasionally sulks — a reading with this one can come out deliberately unhelpful if the question was lazy.",
+      "minor_arcana_style": "pip"
+    }
+  ]
+}

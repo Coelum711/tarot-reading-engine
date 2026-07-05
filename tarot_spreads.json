@@ -1,0 +1,46 @@
+{
+  "_comment": "Structured position meanings for well-known spreads, so a spread name resolves to an exact card count + position list rather than trusting an LLM's memory of it mid-reading. If a spread isn't listed here, resolve_spread() can optionally ask an LLM to invent a plausible position list on the fly — this file exists for the ones worth getting exactly right, not as a hard ceiling on what can be asked for.",
+  "spreads": [
+    {
+      "id": "single_card",
+      "name": "Single Card",
+      "positions": ["The answer"]
+    },
+    {
+      "id": "three_card_time",
+      "name": "Three Card — Past, Present, Future",
+      "positions": ["Past", "Present", "Future"]
+    },
+    {
+      "id": "three_card_saco",
+      "name": "Three Card — Situation, Action, Outcome",
+      "positions": ["Situation", "Action to take", "Likely outcome"]
+    },
+    {
+      "id": "relationship_five",
+      "name": "Relationship Spread",
+      "positions": ["You", "The other person", "The connection between you", "The challenge", "Where this is heading"]
+    },
+    {
+      "id": "horseshoe",
+      "name": "Horseshoe Spread",
+      "positions": ["Past", "Present", "Hidden influences", "Obstacles", "External attitudes and environment", "Recommended course of action", "Likely outcome"]
+    },
+    {
+      "id": "celtic_cross",
+      "name": "Celtic Cross",
+      "positions": [
+        "The heart of the matter — present situation",
+        "The immediate challenge or obstacle",
+        "The foundation — root cause, distant past, what underlies this",
+        "The recent past — an influence now fading",
+        "The crown — conscious goal, best possible outcome aimed for",
+        "The near future — what's coming next",
+        "Attitude — how the querent approaches this",
+        "External influences — environment, other people",
+        "Hopes and fears",
+        "Final outcome"
+      ]
+    }
+  ]
+}
